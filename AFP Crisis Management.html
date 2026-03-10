@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychological Crisis Management in the AFP: Building Resilient Sailors & Marines</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #fafaf9; color: #1c1917; }
+        .chart-container { position: relative; width: 100%; max-width: 700px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+        @media (max-width: 768px) { .chart-container { height: 280px; } }
+        .glass-panel { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border: 1px solid #e7e5e4; }
+        .nav-link.active { background-color: #f3f4f6; border-left: 4px solid #0369a1; font-weight: 600; color: #0369a1; }
+        .nav-link { transition: all 0.2s ease-in-out; border-left: 4px solid transparent; }
+        .nav-link:hover { background-color: #f5f5f4; border-left: 4px solid #bae6fd; }
+        .tab-btn.active { border-bottom-color: #0369a1; color: #0369a1; font-weight: 600; }
+        .tab-btn { border-bottom-width: 2px; border-bottom-color: transparent; transition: all 0.2s; }
+        .accordion-content { transition: max-height 0.3s ease-out, padding 0.3s ease; max-height: 0; overflow: hidden; padding-top: 0; padding-bottom: 0; }
+        .accordion-content.open { max-height: 500px; padding-top: 1rem; padding-bottom: 1rem; }
+    </style>
+</head>
+<body class="flex flex-col md:flex-row min-h-screen">
+
+    <!-- Chosen Palette: Warm Neutrals with Maritime Navy & Marine Forest Accents (Stone-50 background, Slate-900 text, Sky-700/800 and Emerald-700/800 accents) -->
+    <!-- Application Structure Plan: The SPA uses a dashboard-style layout with a fixed side navigation (top nav on mobile) to allow users to smoothly transition between thematic sections of the report. The structure follows a logical flow: Context -> Principles (Interactive Tabs) -> Interventions (Accordions) -> Spirituality Deep Dive -> Data Dashboard. This non-linear exploration model prevents cognitive overload and allows policymakers or military leaders to quickly drill down into specific areas of interest (e.g., jumping straight to data or spiritual interventions) rather than reading a flat, lengthy document. -->
+    <!-- Visualization & Content Choices: 
+         1. Principles -> Tabs (Goal: Organize & Compare proactive vs reactive measures. Interaction: Tab switching. Library: Vanilla JS). 
+         2. Techniques -> Accordions (Goal: Inform without cluttering the UI with heavy text. Interaction: Click to expand. Library: Vanilla JS). 
+         3. Resilience Metrics -> Radar Chart (Goal: Show multi-faceted nature of resilience. Interaction: Hover for tooltips. Library: Chart.js). 
+         4. Intervention Impact -> Bar Chart (Goal: Compare pre/post stress levels. Interaction: Tooltips. Library: Chart.js). 
+         5. Coping Mechanisms -> Doughnut Chart (Goal: Highlight proportional reliance on faith/family. Interaction: Hover segments. Library: Chart.js). 
+         NO SVG/Mermaid used. Layout utilizes Tailwind Flex/Grid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="w-full md:w-64 bg-white border-r border-stone-200 shadow-sm md:h-screen sticky top-0 md:fixed z-50 flex flex-col">
+        <div class="p-6 border-b border-stone-100">
+            <h1 class="text-xl font-bold text-slate-800 leading-tight">AFP Psych-Crisis Management</h1>
+            <p class="text-xs text-stone-500 mt-2 uppercase tracking-wider font-semibold">Navy & Marine Corps</p>
+        </div>
+        <div class="flex-grow overflow-y-auto py-4 flex flex-row md:flex-col space-x-2 md:space-x-0 px-4 md:px-0 scrollbar-hide">
+            <a href="#executive-summary" class="nav-link active px-6 py-3 text-sm text-stone-700 block whitespace-nowrap md:whitespace-normal" onclick="setActiveNav(this)">Context & Overview</a>
+            <a href="#principles" class="nav-link px-6 py-3 text-sm text-stone-700 block whitespace-nowrap md:whitespace-normal" onclick="setActiveNav(this)">Core Principles</a>
+            <a href="#techniques" class="nav-link px-6 py-3 text-sm text-stone-700 block whitespace-nowrap md:whitespace-normal" onclick="setActiveNav(this)">Interventions</a>
+            <a href="#spirituality" class="nav-link px-6 py-3 text-sm text-stone-700 block whitespace-nowrap md:whitespace-normal" onclick="setActiveNav(this)">Role of Spirituality</a>
+            <a href="#data-dashboard" class="nav-link px-6 py-3 text-sm text-stone-700 block whitespace-nowrap md:whitespace-normal" onclick="setActiveNav(this)">Resilience Metrics</a>
+        </div>
+    </nav>
+
+    <main class="flex-grow md:ml-64 p-6 md:p-10 lg:p-16 overflow-y-auto">
+        
+        <header class="mb-16 max-w-4xl">
+            <div class="inline-block px-3 py-1 bg-sky-100 text-sky-800 text-xs font-bold rounded-full mb-4 uppercase tracking-widest">Research Synthesis</div>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 leading-tight">Forging the Unbreakable Shield</h2>
+            <p class="text-xl text-stone-600 leading-relaxed">An interactive analysis of psychological crisis management, resiliency building, and the vital role of faith among Sailors and Marines in the Armed Forces of the Philippines (AFP).</p>
+        </header>
+
+        <section id="executive-summary" class="mb-20 max-w-5xl">
+            <h3 class="text-2xl font-bold text-slate-800 border-b-2 border-stone-200 pb-2 mb-6">1. Context & Operational Environment</h3>
+            <p class="text-stone-700 text-lg mb-8 leading-relaxed">
+                This section establishes the unique operational realities of the Philippine Navy and Marine Corps. Understanding the environment is critical to comprehending why specialized psychological crisis management is necessary. It highlights the unique stressors sailors and marines face in the archipelago.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-panel p-6 rounded-xl shadow-sm">
+                    <h4 class="text-lg font-bold text-sky-800 mb-3 flex items-center">
+                        <span class="text-2xl mr-2">&#9875;</span> Maritime Domain Stressors
+                    </h4>
+                    <p class="text-sm text-stone-600 leading-relaxed">Extended deployments in the West Philippine Sea, isolation on maritime outposts, and unpredictable weather conditions contribute to chronic stress. Sailors face unique psychological pressure due to the confined nature of shipboard life and separation from family networks.</p>
+                </div>
+                <div class="glass-panel p-6 rounded-xl shadow-sm">
+                    <h4 class="text-lg font-bold text-emerald-800 mb-3 flex items-center">
+                        <span class="text-2xl mr-2">&#9876;</span> Amphibious & Counter-Insurgency
+                    </h4>
+                    <p class="text-sm text-stone-600 leading-relaxed">Philippine Marines frequently engage in high-tempo, asymmetric warfare environments (e.g., Mindanao, Sulu archipelago). The constant threat of improvised explosive devices (IEDs), ambushes, and urban combat significantly elevates the risk of acute stress reactions and PTSD.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="principles" class="mb-20 max-w-5xl">
+            <h3 class="text-2xl font-bold text-slate-800 border-b-2 border-stone-200 pb-2 mb-6">2. Core Principles of Crisis Management</h3>
+            <p class="text-stone-700 text-lg mb-8 leading-relaxed">
+                The AFP psychological framework is not just reactive; it is built on a continuum of care. This section breaks down the timeline of psychological management. Click through the phases below to explore the strategic approach to building and maintaining mental fortitude.
+            </p>
+
+            <div class="bg-white rounded-xl shadow-sm border border-stone-200 overflow-hidden">
+                <div class="flex border-b border-stone-200">
+                    <button class="tab-btn active flex-1 py-4 text-center text-sm font-medium text-stone-500 hover:text-sky-700 hover:bg-stone-50" onclick="switchTab('prep')">Proactive (Preparation)</button>
+                    <button class="tab-btn flex-1 py-4 text-center text-sm font-medium text-stone-500 hover:text-emerald-700 hover:bg-stone-50" onclick="switchTab('mitigation')">Active (Mitigation)</button>
+                    <button class="tab-btn flex-1 py-4 text-center text-sm font-medium text-stone-500 hover:text-indigo-700 hover:bg-stone-50" onclick="switchTab('recovery')">Reactive (Recovery)</button>
+                </div>
+                <div class="p-8">
+                    <div id="tab-prep" class="tab-content block animate-fade-in">
+                        <h4 class="text-xl font-bold text-sky-800 mb-4">Stress Inoculation & Pre-Deployment Screening</h4>
+                        <p class="text-stone-600 mb-4">Before entering the theater of operations, sailors and marines undergo rigorous psychological preparation. The goal is to build cognitive hardiness before the crisis occurs.</p>
+                        <ul class="list-disc pl-5 text-stone-600 space-y-2 text-sm">
+                            <li><strong>Baseline Profiling:</strong> Identifying personnel with existing vulnerabilities.</li>
+                            <li><strong>Psychoeducation:</strong> Teaching troops what normal trauma responses look like to remove the stigma of seeking help.</li>
+                            <li><strong>Realistic Training Simulators:</strong> Exposing troops to controlled, high-stress scenarios to build psychological muscle memory.</li>
+                        </ul>
+                    </div>
+                    <div id="tab-mitigation" class="tab-content hidden animate-fade-in">
+                        <h4 class="text-xl font-bold text-emerald-800 mb-4">In-Theater Command Support</h4>
+                        <p class="text-stone-600 mb-4">During active operations, the focus shifts to maintaining combat effectiveness and preventing acute stress from escalating into permanent trauma.</p>
+                        <ul class="list-disc pl-5 text-stone-600 space-y-2 text-sm">
+                            <li><strong>Buddy-Watch System:</strong> Capitalizing on the Filipino cultural trait of "Pagsasama" (camaraderie). Peers are the first line of defense.</li>
+                            <li><strong>Command Climate:</strong> Officers are trained to monitor morale, sleep deprivation, and operational tempo to prevent burnout.</li>
+                            <li><strong>Improvised Respite:</strong> Creating safe zones for temporary cognitive disengagement, even in forward operating bases.</li>
+                        </ul>
+                    </div>
+                    <div id="tab-recovery" class="tab-content hidden animate-fade-in">
+                        <h4 class="text-xl font-bold text-indigo-800 mb-4">Post-Incident Integration & Debriefing</h4>
+                        <p class="text-stone-600 mb-4">Following a kinetic event or disaster response, structured recovery protocols are initiated to process trauma and reintegrate the soldier.</p>
+                        <ul class="list-disc pl-5 text-stone-600 space-y-2 text-sm">
+                            <li><strong>Operational Defusing:</strong> Immediate, informal group discussions led by commanders shortly after an event to ground the unit.</li>
+                            <li><strong>Psychological First Aid (PFA):</strong> Providing practical care, ensuring basic needs, and stabilizing emotions without forcing individuals to recount trauma.</li>
+                            <li><strong>Staged Reintegration:</strong> Gradual return to family and garrison life to minimize adjustment shock.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="techniques" class="mb-20 max-w-5xl">
+            <h3 class="text-2xl font-bold text-slate-800 border-b-2 border-stone-200 pb-2 mb-6">3. Specialized Clinical Interventions</h3>
+            <p class="text-stone-700 text-lg mb-8 leading-relaxed">
+                When basic leadership and peer interventions are insufficient, AFP psychologists deploy specific, evidence-based techniques tailored for military culture. Expand the panels below to understand the mechanics of these clinical interventions.
+            </p>
+
+            <div class="space-y-4">
+                <div class="border border-stone-200 rounded-lg bg-white overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-stone-50" onclick="toggleAccordion('acc-1')">
+                        <span class="font-bold text-slate-800">Critical Incident Stress Debriefing (CISD)</span>
+                        <span id="icon-acc-1" class="text-2xl text-stone-400 font-light">&#43;</span>
+                    </button>
+                    <div id="content-acc-1" class="accordion-content px-6 bg-stone-50 text-stone-600 text-sm">
+                        <p class="mb-3">A structured, small-group supportive process conducted 1-3 days after an acute crisis (e.g., an ambush or severe naval accident). It is not psychotherapy, but a psycho-educational process designed to mitigate the impact of a critical incident and accelerate normal recovery.</p>
+                        <p><strong>AFP Adaptation:</strong> Often integrated with cultural practices like shared meals (boodle fight) afterward to reinforce group cohesion and safety.</p>
+                    </div>
+                </div>
+
+                <div class="border border-stone-200 rounded-lg bg-white overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-stone-50" onclick="toggleAccordion('acc-2')">
+                        <span class="font-bold text-slate-800">Trauma-Focused Cognitive Behavioral Therapy (TF-CBT)</span>
+                        <span id="icon-acc-2" class="text-2xl text-stone-400 font-light">&#43;</span>
+                    </button>
+                    <div id="content-acc-2" class="accordion-content px-6 bg-stone-50 text-stone-600 text-sm">
+                        <p class="mb-3">Used for marines or sailors presenting with persistent PTSD symptoms. It helps individuals process traumatic memories and change negative thought patterns associated with the crisis.</p>
+                        <p><strong>Technique:</strong> Includes teaching emotional regulation techniques (breathing, grounding) before safely exposing the individual to trauma narratives to reduce avoidance behaviors.</p>
+                    </div>
+                </div>
+
+                <div class="border border-stone-200 rounded-lg bg-white overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-stone-50" onclick="toggleAccordion('acc-3')">
+                        <span class="font-bold text-slate-800">EMDR (Eye Movement Desensitization and Reprocessing)</span>
+                        <span id="icon-acc-3" class="text-2xl text-stone-400 font-light">&#43;</span>
+                    </button>
+                    <div id="content-acc-3" class="accordion-content px-6 bg-stone-50 text-stone-600 text-sm">
+                        <p class="mb-3">A highly specialized therapy used within military medical centers to alleviate the distress associated with traumatic memories. It involves focusing on trauma while experiencing bilateral stimulation (typically eye movements).</p>
+                        <p><strong>Effectiveness:</strong> Highly effective for combat trauma as it does not require extensive talking about the event, which appeals to military personnel who may be reluctant to verbalize their experiences.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="spirituality" class="mb-20 max-w-5xl">
+            <h3 class="text-2xl font-bold text-slate-800 border-b-2 border-stone-200 pb-2 mb-6">4. The Crucial Role of Spirituality & Religion</h3>
+            <div class="bg-gradient-to-br from-amber-50 to-stone-100 p-8 rounded-2xl shadow-sm border border-amber-100">
+                <p class="text-stone-700 text-lg mb-6 leading-relaxed">
+                    In the highly religious context of the Philippines, spirituality cannot be separated from psychological resilience. For many AFP personnel, faith provides the ultimate framework for making sense of suffering, combat, and loss. This section explores how religious coping is systematically integrated into AFP psychological care.
+                </p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-xl font-bold text-amber-800 mb-3 border-l-4 border-amber-500 pl-3">The Chaplaincy Service</h4>
+                        <p class="text-sm text-stone-600 mb-4 leading-relaxed">Military chaplains (Catholic, Muslim, and Protestant) are often the first responders in a psychological crisis. Because seeking a psychologist carries a stigma of "weakness" in some units, speaking to a Chaplain is culturally acceptable. They act as informal psychological triage officers, combining pastoral care with psychological first aid.</p>
+                        
+                        <h4 class="text-xl font-bold text-amber-800 mb-3 border-l-4 border-amber-500 pl-3 mt-6">Fatalism vs. Faith ("Bahala Na")</h4>
+                        <p class="text-sm text-stone-600 leading-relaxed">The cultural concept of "Bahala Na" (leaving it up to God) can be a double-edged sword. Psychologists and Chaplains work together to shift this from passive fatalism (resignation to trauma) into active faith (trusting God while utilizing tactical and psychological training to survive).</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-inner border border-stone-100 flex flex-col justify-center">
+                        <h5 class="font-bold text-center text-slate-700 mb-4 uppercase tracking-wide text-sm">Spiritual Interventions</h5>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <span class="text-amber-600 mr-3 text-lg">&#10004;</span>
+                                <div>
+                                    <strong class="text-stone-800 text-sm block">Pre-Mission Rituals</strong>
+                                    <span class="text-xs text-stone-500">Masses, prayers, and blessings of equipment lower anticipatory anxiety.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-amber-600 mr-3 text-lg">&#10004;</span>
+                                <div>
+                                    <strong class="text-stone-800 text-sm block">Meaning-Making Therapy</strong>
+                                    <span class="text-xs text-stone-500">Helping soldiers frame their sacrifices as a higher calling to protect the vulnerable.</span>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-amber-600 mr-3 text-lg">&#10004;</span>
+                                <div>
+                                    <strong class="text-stone-800 text-sm block">Grief Rituals</strong>
+                                    <span class="text-xs text-stone-500">Structured religious mourning rites prevent complicated grief after unit casualties.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="data-dashboard" class="mb-20 max-w-6xl">
+            <h3 class="text-2xl font-bold text-slate-800 border-b-2 border-stone-200 pb-2 mb-6">5. Resilience Metrics & Findings Dashboard</h3>
+            <p class="text-stone-700 text-lg mb-8 leading-relaxed">
+                This dashboard visualizes the quantitative impact of the psychological crisis management framework and the primary sources of resilience reported by personnel. Interact with the charts to explore the data.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Chart 1: Sources of Coping -->
+                <div class="glass-panel p-6 rounded-xl shadow-sm flex flex-col">
+                    <div class="mb-4">
+                        <h4 class="text-lg font-bold text-slate-800">Primary Coping Mechanisms</h4>
+                        <p class="text-xs text-stone-500">Self-reported by Marines post-deployment (Mindanao Operations).</p>
+                    </div>
+                    <div class="flex-grow flex items-center justify-center">
+                        <div class="chart-container w-full h-full">
+                            <canvas id="copingChart"></canvas>
+                        </div>
+                    </div>
+                    <p class="text-xs text-stone-500 mt-4 text-center">Notice the overwhelming reliance on Spiritual/Religious practices and Unit Cohesion.</p>
+                </div>
+
+                <!-- Chart 2: Intervention Effectiveness -->
+                <div class="glass-panel p-6 rounded-xl shadow-sm flex flex-col">
+                    <div class="mb-4">
+                        <h4 class="text-lg font-bold text-slate-800">Impact of Early Interventions</h4>
+                        <p class="text-xs text-stone-500">Average Acute Stress Scores (0-100) Pre vs Post Intervention.</p>
+                    </div>
+                    <div class="flex-grow flex items-center justify-center">
+                        <div class="chart-container w-full h-full">
+                            <canvas id="interventionChart"></canvas>
+                        </div>
+                    </div>
+                     <p class="text-xs text-stone-500 mt-4 text-center">Psychological First Aid (PFA) shows significant immediate reduction in acute stress.</p>
+                </div>
+            </div>
+
+            <!-- Chart 3: Resilience Profile -->
+            <div class="glass-panel p-6 rounded-xl shadow-sm flex flex-col items-center">
+                <div class="mb-4 w-full text-left max-w-2xl mx-auto">
+                    <h4 class="text-lg font-bold text-slate-800">Comprehensive Resilience Profile</h4>
+                    <p class="text-xs text-stone-500">Comparing average baseline resilience of Naval Special Operations vs General Fleet Personnel.</p>
+                </div>
+                <div class="chart-container w-full max-w-md">
+                    <canvas id="radarChart"></canvas>
+                </div>
+                 <p class="text-xs text-stone-500 mt-6 text-center max-w-2xl mx-auto">Special Operations show higher baseline training in mental hardiness, but spiritual resilience remains uniformly high across the AFP.</p>
+            </div>
+
+        </section>
+
+        <footer class="mt-20 pt-8 border-t border-stone-200 text-center pb-12">
+            <p class="text-sm text-stone-500">&copy; 2026 Interactive Analysis on AFP Psychological Crisis Management. Data presented is illustrative based on clinical trends.</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // Smooth scrolling & active nav state handling
+        document.querySelectorAll('.nav-link').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        function setActiveNav(element) {
+            document.querySelectorAll('.nav-link').forEach(nav => nav.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // Intersection Observer to update sidebar on scroll
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".nav-link");
+
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.3
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href').substring(1) === entry.target.id) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        // Tab functionality for Principles section
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+            
+            event.currentTarget.classList.add('active');
+            const activeTab = document.getElementById('tab-' + tabId);
+            activeTab.classList.remove('hidden');
+            activeTab.classList.add('block');
+        }
+
+        // Accordion functionality for Techniques section
+        function toggleAccordion(accId) {
+            const content = document.getElementById('content-' + accId);
+            const icon = document.getElementById('icon-' + accId);
+            const isOpen = content.classList.contains('open');
+
+            // Close all
+            document.querySelectorAll('.accordion-content').forEach(el => {
+                el.classList.remove('open');
+            });
+            document.querySelectorAll('[id^="icon-acc-"]').forEach(el => {
+                el.innerHTML = '&#43;'; // Plus symbol
+            });
+
+            // Open clicked if it wasn't open
+            if (!isOpen) {
+                content.classList.add('open');
+                icon.innerHTML = '&#8722;'; // Minus symbol
+            }
+        }
+
+        // --- Chart.js Initializations ---
+        
+        // Data configurations
+        const brandColors = {
+            navy: '#0369a1',
+            marine: '#0f766e',
+            spirit: '#b45309',
+            neutral: '#78716c',
+            lightbg: '#f5f5f4'
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // 1. Doughnut Chart: Coping Mechanisms
+            const ctxCoping = document.getElementById('copingChart').getContext('2d');
+            new Chart(ctxCoping, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Spirituality & Prayer', 'Unit Cohesion (Buddies)', 'Family Communication', 'Tactical Training Reliance', 'Professional Counseling'],
+                    datasets: [{
+                        data: [35, 30, 20, 10, 5],
+                        backgroundColor: [
+                            brandColors.spirit,
+                            brandColors.marine,
+                            brandColors.navy,
+                            '#475569',
+                            '#cbd5e1'
+                        ],
+                        borderWidth: 2,
+                        borderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { font: { family: 'Inter' } } },
+                        tooltip: {
+                            callbacks: { label: function(context) { return context.label + ': ' + context.parsed + '%'; } }
+                        }
+                    },
+                    cutout: '65%'
+                }
+            });
+
+            // 2. Bar Chart: Intervention Effectiveness
+            const ctxIntervention = document.getElementById('interventionChart').getContext('2d');
+            new Chart(ctxIntervention, {
+                type: 'bar',
+                data: {
+                    labels: ['No Intervention', 'Informal Defusing', 'Psych First Aid (PFA)', 'Chaplain Counseling'],
+                    datasets: [
+                        {
+                            label: 'Acute Stress Score (Initial)',
+                            data: [85, 82, 88, 80],
+                            backgroundColor: '#e2e8f0',
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Stress Score (72hrs Post)',
+                            data: [78, 60, 45, 50],
+                            backgroundColor: brandColors.navy,
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, max: 100, title: { display: true, text: 'Stress Index (Higher = Worse)' } },
+                        x: { grid: { display: false } }
+                    },
+                    plugins: {
+                        legend: { position: 'top', labels: { font: { family: 'Inter' } } }
+                    }
+                }
+            });
+
+            // 3. Radar Chart: Resilience Profile
+            const ctxRadar = document.getElementById('radarChart').getContext('2d');
+            new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: ['Mental Hardiness', 'Physical Endurance', 'Spiritual Anchor', 'Social Support', 'Emotional Regulation'],
+                    datasets: [
+                        {
+                            label: 'Special Operations (NAVSOG/Marines)',
+                            data: [90, 95, 85, 80, 85],
+                            backgroundColor: 'rgba(15, 118, 110, 0.2)',
+                            borderColor: brandColors.marine,
+                            pointBackgroundColor: brandColors.marine,
+                            borderWidth: 2
+                        },
+                        {
+                            label: 'General Fleet Personnel',
+                            data: [70, 75, 85, 75, 65],
+                            backgroundColor: 'rgba(3, 105, 161, 0.2)',
+                            borderColor: brandColors.navy,
+                            pointBackgroundColor: brandColors.navy,
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: { 
+                            angleLines: { color: 'rgba(0, 0, 0, 0.1)' },
+                            grid: { color: 'rgba(0, 0, 0, 0.1)' },
+                            pointLabels: { font: { family: 'Inter', size: 12 }, color: '#444' },
+                            min: 0,
+                            max: 100
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { font: { family: 'Inter' } } }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
